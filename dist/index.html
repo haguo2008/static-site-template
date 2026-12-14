@@ -3,32 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>品牌静态站 · 首版骨架</title>
+<title>品牌静态站 · 中文</title>
+<link rel="canonical" href="https://www.example.com/index.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.example.com/index.html">
+<link rel="alternate" hreflang="en" href="https://www.example.com/en/index.html">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/index.html">
 <style>
   :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
          font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
          background: #0b1220; color: #e8eefc; }
-  main { width: min(680px, 100%); background: rgba(255,255,255,.04);
-         border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 32px; }
+  main { width: min(680px, 100%); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12);
+         border-radius: 20px; padding: 32px; }
   h1 { margin: 0 0 8px; font-size: 24px; }
   p { margin: 8px 0; line-height: 1.7; color: #aab6d0; font-size: 14px; }
-  code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
-  ol { color: #aab6d0; font-size: 14px; line-height: 1.9; padding-left: 20px; }
+  a { color: #7ee2a8; text-decoration: none; font-size: 14px; }
+  a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <main>
-  <h1>品牌静态站 · 首版骨架</h1>
-  <p>本页为模板占位页，请用品牌设计稿页面替换。</p>
-  <ol>
-    <li>在 <code>brand.json</code> 填写品牌与域名信息</li>
-    <li>设计稿放入 <code>src/pages/</code>（桌面 <code>*.html</code>、移动 <code>m-*.html</code>）</li>
-    <li>资源放入 <code>src/assets/</code></li>
-    <li>运行 <code>.\tools\publish.ps1 "feat: 首版上线"</code></li>
-  </ol>
-  <!-- TODO(主站上线后)：表单 Ajax POST https://<主站域名>/wp-json/tailbase/v1/lead -->
+  <h1>品牌静态站 · 中文桌面版</h1>
+  <p>桌面页面：<code>index.html</code>；对应移动页：<code>m-index.html</code>；英文版：<code>en/index.html</code>。</p>
+  <p><a href="en/index.html">English</a> · <a href="m-index.html">移动版</a></p>
 </main>
+<script>
+/* 移动端 UA 跳转到 m- 版本；?view=desktop 或 cookie 优先 */
+(function () {
+  if (document.cookie.indexOf('tb_view=desktop') > -1) return;
+  if (!/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+  var p = location.pathname, dir = p.slice(0, p.lastIndexOf('/') + 1), f = p.slice(p.lastIndexOf('/') + 1) || 'index.html';
+  if (!/^m-/.test(f)) location.replace(dir + 'm-' + f + location.search + location.hash);
+})();
+</script>
 </body>
 </html>

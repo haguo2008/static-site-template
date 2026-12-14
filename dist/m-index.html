@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>品牌静态站 · 中文移动版</title>
+<link rel="canonical" href="https://www.example.com/index.html">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px;
+         font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: #0b1220; color: #e8eefc; }
+  main { width: 100%; max-width: 478px; background: rgba(255,255,255,.04);
+         border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 24px; }
+  h1 { margin: 0 0 8px; font-size: 20px; }
+  p { margin: 8px 0; line-height: 1.7; color: #aab6d0; font-size: 13px; }
+  a { color: #7ee2a8; text-decoration: none; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>品牌静态站 · 中文移动版</h1>
+  <p>移动页面独立保存，宽度 478px；对应桌面页 <code>index.html</code>。</p>
+  <p>
+    <a href="en/m-index.html">English</a> ·
+    <a href="index.html" onclick="document.cookie='tb_view=desktop;path=/;max-age=86400';return true;">查看桌面版</a>
+  </p>
+</main>
+</body>
+</html>
