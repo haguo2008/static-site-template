@@ -1,0 +1,8 @@
+{
+  "brand": "your-brand",
+  "displayName": "品牌名称",
+  "siteUrl": "https://www.example.com",
+  "mainSiteUrl": "https://tailbase.cn",
+  "contact": "sales@example.com",
+  "designVersion": "v0.1.0"
+}

@@ -1,0 +1,17 @@
+name: Deploy
+
+# 品牌站统一工作流：构建与发布逻辑全部在中央仓库 static-workflows 中维护。
+# 本文件通常不需要修改，除非需要切换工作流版本（@v1 → @v2）。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: haguo2008/static-workflows/.github/workflows/pages.yml@v1
